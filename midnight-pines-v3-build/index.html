@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070908" />
+    <meta
+      name="description"
+      content="MIDNIGHT PINES — Dark Appalachian folk-horror 2D roguelike tower defense. Equip your watchtower, survive 5 nights of storms, and hold until dawn."
+    />
+    <link rel="icon" href="data:," />
+    <title>MIDNIGHT PINES</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BcL0zwMY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DFkVe9PL.css">
+  </head>
+  <body>
+    <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
+    <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+      <defs>
+        <filter id="ink-distress" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.065"
+            numOctaves="3"
+            seed="11"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="1.8"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <main id="game-shell" role="application" aria-label="Midnight Pines Watchtower Defense">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- ==================== MOBILE GAME HUB (4 TABS) ==================== -->
+      <section id="screen-hub" class="hub-screen">
+        <!-- Top Safe-Area Currency & Settings Bar -->
+        <header class="hub-topbar">
+          <div class="currency-group">
+            <div class="currency-pill" title="Salvage (Soft Currency)">
+              <span id="icon-salvage" class="currency-icon icon-gold"></span>
+              <span id="hub-salvage-val" class="currency-val">0</span>
+            </div>
+            <button
+              id="btn-jump-shop"
+              class="currency-pill currency-pill-btn"
+              type="button"
+              title="Silver Shells (Tap to visit Supply Shop)"
+            >
+              <span id="icon-shells" class="currency-icon icon-silver"></span>
+              <span id="hub-shells-val" class="currency-val">25</span>
+              <span class="currency-plus">+</span>
+            </button>
+          </div>
+
+          <div class="topbar-actions">
+            <button
+              id="btn-hub-mute"
+              class="square-icon-btn"
+              type="button"
+              aria-label="Toggle Audio"
+            ></button>
+            <button
+              id="btn-open-settings"
+              class="square-icon-btn"
+              type="button"
+              aria-label="Open Settings"
+            ></button>
+          </div>
+        </header>
+
+        <!-- TAB 1: SHIFT (PLAY) -->
+        <div id="tab-pane-shift" class="hub-tab-pane shift-pane">
+          <div class="shift-brand-block">
+            <h1 class="game-logo">MIDNIGHT PINES</h1>
+            <p class="game-tagline">LOOKOUT STATION NO. 4 &bull; HOLD UNTIL DAWN</p>
+          </div>
+
+          <div class="shift-bottom-dock">
+            <!-- Night Selector -->
+            <div class="night-selector-card slate-card">
+              <div class="night-selector-row">
+                <button
+                  id="btn-night-prev"
+                  class="night-arrow-btn"
+                  type="button"
+                  aria-label="Previous Night"
+                >
+                  &#9664;
+                </button>
+                <div class="night-selector-info">
+                  <div id="night-sel-title" class="night-sel-title">NIGHT 1: PINE FOG</div>
+                  <div id="night-sel-mod" class="night-sel-mod">
+                    Baseline visibility &amp; standard threat
+                  </div>
+                </div>
+                <button
+                  id="btn-night-next"
+                  class="night-arrow-btn"
+                  type="button"
+                  aria-label="Next Night"
+                >
+                  &#9654;
+                </button>
+              </div>
+              <div id="night-loadout-summary" class="night-loadout-summary">
+                PUMP SHOTGUN &bull; STANDARD HALOGEN
+              </div>
+              <div id="night-mutator-row" class="night-mutator-row hidden">
+                <span id="night-mutator-badge" class="mutator-badge">DENSE FOG</span>
+                <span id="night-mutator-desc" class="mutator-desc">-15% Beam Range &bull; +30% Salvage</span>
+                <button
+                  id="btn-reroll-mutator"
+                  class="mutator-reroll-btn"
+                  type="button"
+                  title="Cycle Nightly Condition"
+                >
+                  &#8635;
+                </button>
+              </div>
+            </div>
+
+            <button id="btn-start-shift" class="plate-btn plate-yellow" type="button">
+              <span class="plate-inner">START SHIFT</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 2: GEAR & ARMORY -->
+        <div id="tab-pane-gear" class="hub-tab-pane solid-tab-pane hidden">
+          <div class="pane-header-row">
+            <h2 class="pane-title">GEAR &amp; ARMORY</h2>
+            <div class="subtab-bar">
+              <button
+                id="subtab-btn-loadout"
+                class="subtab-btn is-active"
+                type="button"
+              >
+                LOADOUT
+              </button>
+              <button id="subtab-btn-armory" class="subtab-btn" type="button">
+                ARMORY
+              </button>
+            </div>
+          </div>
+
+          <div id="gear-subpane-loadout" class="hub-scroll-pane"></div>
+          <div id="gear-subpane-armory" class="hub-scroll-pane hidden"></div>
+        </div>
+
+        <!-- TAB 3: BOUNTIES & FIELD GUIDE -->
+        <div id="tab-pane-bounties" class="hub-tab-pane solid-tab-pane hidden">
+          <div class="pane-header-row">
+            <h2 class="pane-title">WARDEN LOGS</h2>
+            <div class="subtab-bar">
+              <button
+                id="subtab-btn-bounties"
+                class="subtab-btn is-active"
+                type="button"
+              >
+                BOUNTIES
+              </button>
+              <button id="subtab-btn-guide" class="subtab-btn" type="button">
+                FIELD GUIDE
+              </button>
+            </div>
+          </div>
+
+          <div id="bounties-subpane-missions" class="hub-scroll-pane"></div>
+          <div id="bounties-subpane-guide" class="hub-scroll-pane hidden"></div>
+        </div>
+
+        <!-- TAB 4: SUPPLY SHOP -->
+        <div id="tab-pane-shop" class="hub-tab-pane solid-tab-pane hidden">
+          <div class="pane-header-row">
+            <h2 class="pane-title">SUPPLY SHOP</h2>
+            <span id="shop-adfree-badge" class="adfree-chip hidden">AD-FREE VIP</span>
+          </div>
+
+          <div id="shop-scroll-content" class="hub-scroll-pane"></div>
+        </div>
+
+        <!-- Bottom 4-Tab Navigation Bar -->
+        <nav class="hub-bottom-nav" aria-label="Main Hub Navigation">
+          <button
+            id="nav-tab-shift"
+            class="hub-nav-btn is-active"
+            type="button"
+            data-tab="shift"
+          >
+            <span id="nav-icon-shift" class="nav-icon"></span>
+            <span class="nav-label">SHIFT</span>
+          </button>
+
+          <button id="nav-tab-gear" class="hub-nav-btn" type="button" data-tab="gear">
+            <span id="dot-gear" class="notif-dot hidden"></span>
+            <span id="nav-icon-gear" class="nav-icon"></span>
+            <span class="nav-label">GEAR</span>
+          </button>
+
+          <button
+            id="nav-tab-bounties"
+            class="hub-nav-btn"
+            type="button"
+            data-tab="bounties"
+          >
+            <span id="dot-bounties" class="notif-dot hidden"></span>
+            <span id="nav-icon-bounties" class="nav-icon"></span>
+            <span class="nav-label">BOUNTIES</span>
+          </button>
+
+          <button id="nav-tab-shop" class="hub-nav-btn" type="button" data-tab="shop">
+            <span id="dot-shop" class="notif-dot hidden"></span>
+            <span id="nav-icon-shop" class="nav-icon"></span>
+            <span class="nav-label">SHOP</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ==================== IN-GAME HUD ==================== -->
+      <section id="hud-layer" class="hud-layer hidden" aria-live="polite">
+        <div class="hud-top">
+          <div class="hud-row-main">
+            <div class="hud-left-controls">
+              <button
+                id="btn-pause"
+                class="square-icon-btn hud-interactive"
+                type="button"
+                aria-label="Pause Shift"
+              ></button>
+              <div class="hud-salvage-stack">
+                <div class="hud-salvage-readout" id="hud-salvage">SALVAGE: 0</div>
+                <div class="hud-combo-badge hidden" id="hud-combo-badge">FOCUS x1.5 &bull; 5</div>
+              </div>
+            </div>
+
+            <div class="hud-right-titles">
+              <span class="hud-brand">MIDNIGHT PINES</span>
+              <span class="hud-wave-readout" id="hud-wave">NIGHT 1</span>
+              <span class="hud-mutator-pill hidden" id="hud-mutator-pill">DENSE FOG</span>
+            </div>
+          </div>
+
+          <!-- Night 5 / Boss Health Bar -->
+          <div id="boss-bar-container" class="boss-bar-container hidden">
+            <div class="boss-bar-track">
+              <div id="boss-bar-fill" class="boss-bar-fill"></div>
+              <span class="boss-bar-label">THE STAG-WALKER</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CB Radio Dispatch Banner (3.5s Typewriter Static Overlay) -->
+        <div id="cb-dispatch-banner" class="cb-dispatch-banner hidden">
+          <div class="cb-dispatch-header">
+            <span class="cb-led"></span>
+            <span id="cb-night-tag">CH-04 RANGER BAND</span>
+          </div>
+          <p id="cb-dispatch-text" class="cb-dispatch-text"></p>
+        </div>
+
+        <!-- FTUE Drag Onboarding Hint (Night 1 First Run Only) -->
+        <div id="ftue-drag-hint" class="ftue-drag-hint hidden">
+          <span class="ftue-arrows">&#8596;</span>
+          <span>DRAG TO AIM BEAM</span>
+        </div>
+
+        <!-- Active Ability: FLARE -->
+        <div class="flare-dock">
+          <div id="ftue-flare-callout" class="ftue-flare-callout hidden">
+            TAP FOR FLARE!
+          </div>
+          <button
+            id="btn-flare"
+            class="flare-btn hud-interactive"
+            type="button"
+            aria-label="Launch Crimson Flare"
+          >
+            <span class="flare-sunburst" aria-hidden="true"></span>
+            <span id="flare-cooldown-fill" class="flare-cooldown-fill" aria-hidden="true"></span>
+            <span class="flare-label">FLARE</span>
+            <span id="flare-timer" class="flare-timer hidden">10.0s</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== PAUSE MODAL ==================== -->
+      <section id="screen-pause" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+        <header class="modal-header">
+          <h2 class="modal-title-sage">SHIFT PAUSED</h2>
+          <p id="pause-subtitle" class="modal-subtitle-gold">NIGHT 1</p>
+        </header>
+
+        <div class="modal-card-box slate-card">
+          <div class="settings-rows">
+            <button id="btn-pause-audio" class="toggle-row-btn" type="button">
+              <span>SFX &amp; AMBIENCE</span>
+              <span id="pause-audio-state" class="toggle-pill is-on">ON</span>
+            </button>
+            <button id="btn-pause-haptics" class="toggle-row-btn" type="button">
+              <span>HAPTIC PULSES</span>
+              <span id="pause-haptics-state" class="toggle-pill is-on">ON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="end-actions">
+          <button id="btn-resume-shift" class="plate-btn plate-yellow" type="button">
+            <span class="plate-inner">RESUME SHIFT</span>
+          </button>
+          <button id="btn-abandon-shift" class="plate-btn plate-crimson" type="button">
+            <span class="plate-inner">ABANDON SHIFT</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== SETTINGS MODAL (FROM HUB) ==================== -->
+      <section id="modal-settings" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+        <header class="modal-header">
+          <h2 class="modal-title-sage">STATION SETTINGS</h2>
+          <p class="modal-subtitle-gold">LOOKOUT CONFIG v2.5</p>
+        </header>
+
+        <div class="modal-card-box slate-card">
+          <div class="settings-rows">
+            <button id="btn-set-audio" class="toggle-row-btn" type="button">
+              <span>SFX &amp; NIGHT WIND</span>
+              <span id="set-audio-state" class="toggle-pill is-on">ON</span>
+            </button>
+            <button id="btn-set-haptics" class="toggle-row-btn" type="button">
+              <span>HAPTIC VIBRATION</span>
+              <span id="set-haptics-state" class="toggle-pill is-on">ON</span>
+            </button>
+            <div class="reset-zone">
+              <button id="btn-reset-save" class="danger-reset-btn" type="button">
+                RESET SAVE DATA
+              </button>
+              <button
+                id="btn-cancel-reset"
+                class="cancel-reset-btn hidden"
+                type="button"
+              >
+                CANCEL WIPE
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="end-actions">
+          <button id="btn-close-settings" class="plate-btn plate-sage-back" type="button">
+            <span class="plate-inner">CLOSE</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== BETWEEN-NIGHT UPGRADE DRAFT ==================== -->
+      <section id="screen-draft" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+        <header class="modal-header">
+          <h2 id="draft-wave-title" class="modal-title-sage">NIGHT 1 CLEARED</h2>
+          <p class="modal-subtitle-gold">CHOOSE FIELD UPGRADE</p>
+        </header>
+
+        <div id="draft-cards-list" class="cards-stack draft-stack"></div>
+      </section>
+
+      <!-- ==================== GAME OVER / DAWN REACHED ==================== -->
+      <section id="screen-gameover" class="overlay-screen dim-backdrop-soft hidden" aria-modal="true">
+        <header class="modal-header">
+          <h2 id="end-title" class="modal-title-crimson">TOWER FALLEN</h2>
+        </header>
+
+        <div class="summary-panel">
+          <div class="summary-inner">
+            <div class="summary-caption">SHIFT REPORT</div>
+            <div class="summary-row">
+              <span id="summary-wave-key" class="summary-key">NIGHT REACHED:</span>
+              <span id="summary-wave" class="summary-val">1</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">CREATURES SLAIN:</span>
+              <span id="summary-kills" class="summary-val">0</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">SALVAGE EARNED:</span>
+              <span id="summary-salvage" class="summary-val">+0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="end-actions">
+          <button id="btn-retry-shift" class="plate-btn plate-yellow" type="button">
+            <span class="plate-inner">RETRY SHIFT</span>
+          </button>
+          <button id="btn-return-hub" class="plate-btn plate-slate" type="button">
+            <span class="plate-inner">WATCHTOWER HUB</span>
+          </button>
+          <button id="btn-ad-double" class="plate-btn plate-crimson" type="button">
+            <span id="ad-progress-fill" class="ad-progress-fill" aria-hidden="true"></span>
+            <span id="ad-btn-label" class="plate-inner">2X SALVAGE (AD)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== REWARDED BROADCAST / CRATE MODAL ==================== -->
+      <section id="modal-popup" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+        <div class="popup-dialog slate-card">
+          <div id="popup-icon-wrap" class="popup-icon-wrap"></div>
+          <h3 id="popup-title" class="popup-title">FIELD CRATE</h3>
+          <p id="popup-desc" class="popup-desc">Unlatching supply lock...</p>
+          <div id="popup-bar-wrap" class="popup-bar-wrap hidden">
+            <div id="popup-bar-fill" class="popup-bar-fill"></div>
+          </div>
+          <button id="btn-popup-close" class="plate-btn plate-yellow popup-ok-btn" type="button">
+            <span class="plate-inner">COLLECT</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>
