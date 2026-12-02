@@ -19,8 +19,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BWuTF0aT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BhOd_POR.css">
+    <script type="module" crossorigin src="./assets/index-Co6moCAu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BUZlxp0m.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -48,7 +48,7 @@
     <main id="game-shell" role="application" aria-label="Midnight Pines Watchtower Defense">
       <canvas id="game-canvas"></canvas>
 
-      <!-- ==================== MOBILE GAME HUB (4 TABS) ==================== -->
+      <!-- ==================== v4.5 HOLLOW CREEK TOWN HUB ==================== -->
       <section id="screen-hub" class="hub-screen">
         <!-- Top Safe-Area Currency & Settings Bar -->
         <header class="hub-topbar">
@@ -85,10 +85,92 @@
           </div>
         </header>
 
-        <!-- TAB 1: SHIFT (PLAY) -->
-        <div id="tab-pane-shift" class="hub-tab-pane shift-pane">
+        <!-- ==================== v4.5 HOLLOW CREEK: LIVING TOWN OVERLAY ==================== -->
+        <!-- The town street itself is painted procedurally on #game-canvas (townRenderer.ts). -->
+        <!-- These transparent hitboxes sit over each landmark (positions map 1:1 to 540x960). -->
+        <div id="town-overlay" class="town-overlay">
+          <!-- Ranger Profile & Watch Pass Strip -->
+          <div class="ranger-strip town-ranger-strip">
+            <button id="btn-open-profile" class="ranger-profile-pill" type="button">
+              <span id="hub-avatar-slot" class="ranger-avatar-slot"></span>
+              <span class="ranger-meta">
+                <span class="ranger-name-row">
+                  <span id="hub-callsign" class="ranger-callsign">WARDEN-04</span>
+                  <span id="hub-level-badge" class="ranger-lvl-tag">LV.1</span>
+                </span>
+                <span class="ranger-xp-track">
+                  <span id="hub-xp-fill" class="ranger-xp-fill"></span>
+                </span>
+              </span>
+            </button>
+
+            <button id="btn-open-watchpass" class="watchpass-pill" type="button">
+              <span id="dot-watchpass" class="notif-dot hidden"></span>
+              <span class="wp-title">WATCH PASS</span>
+              <span id="hub-wp-tier" class="wp-tier">TIER 0/10</span>
+            </button>
+          </div>
+
+          <div class="town-title-row">
+            <div class="town-title-block">
+              <h1 class="game-logo town-logo">HOLLOW CREEK</h1>
+              <p class="town-subtitle">MIDNIGHT PINES &bull; POP. 212</p>
+            </div>
+            <span id="town-morale-chip" class="town-morale-chip">MORALE 0 &bull; SHUTTERED</span>
+          </div>
+
+          <button id="landmark-trail" class="landmark landmark-trail" type="button" data-landmark="trail" aria-label="Watchtower Trail: start a shift">
+            <span class="landmark-sign landmark-sign-primary">
+              <span id="dot-landmark-trail" class="notif-dot landmark-dot hidden"></span>
+              <span class="landmark-sign-title">WATCHTOWER TRAIL</span>
+              <span class="landmark-sign-sub">&#9650; START SHIFT</span>
+            </span>
+          </button>
+
+          <button id="landmark-miller" class="landmark landmark-miller" type="button" data-landmark="miller" aria-label="Miller's Gunsmith and General Store">
+            <span class="landmark-sign">
+              <span id="dot-landmark-miller" class="notif-dot landmark-dot hidden"></span>
+              <span class="landmark-sign-title">GUNSMITH</span>
+              <span class="landmark-sign-sub">GEAR &bull; ARMORY &bull; SHOP</span>
+            </span>
+          </button>
+
+          <button id="landmark-diner" class="landmark landmark-diner" type="button" data-landmark="diner" aria-label="Last Light Diner">
+            <span class="landmark-sign">
+              <span id="dot-landmark-diner" class="notif-dot landmark-dot hidden"></span>
+              <span class="landmark-sign-title">LAST LIGHT DINER</span>
+              <span class="landmark-sign-sub">BUFFS &bull; DISPATCH &bull; OUTPOST</span>
+            </span>
+          </button>
+
+          <button id="landmark-cabin" class="landmark landmark-cabin" type="button" data-landmark="cabin" aria-label="Ranger Cabin and Locker">
+            <span class="landmark-sign">
+              <span id="dot-landmark-cabin" class="notif-dot landmark-dot hidden"></span>
+              <span class="landmark-sign-title">RANGER CABIN</span>
+              <span class="landmark-sign-sub">LOOKS &bull; SKILLS</span>
+            </span>
+          </button>
+
+          <button id="landmark-sheriff" class="landmark landmark-sheriff" type="button" data-landmark="sheriff" aria-label="Sheriff's Bulletin Board">
+            <span class="landmark-sign">
+              <span id="dot-landmark-sheriff" class="notif-dot landmark-dot hidden"></span>
+              <span class="landmark-sign-title">SHERIFF'S BOARD</span>
+              <span class="landmark-sign-sub">BOUNTIES &bull; FIELD GUIDE</span>
+            </span>
+          </button>
+
+          <div id="town-hint" class="town-hint">TAP A BUILDING &bull; WALK THE STREET</div>
+        </div>
+
+        <!-- ==================== BUILDING: WATCHTOWER TRAIL (SHIFT SELECT) ==================== -->
+        <div id="building-trail" class="hub-tab-pane building-pane trail-pane hidden" data-building="trail">
+          <div class="building-header">
+            <button class="btn-back-town" type="button">&#8592; BACK TO TOWN</button>
+            <h2 class="pane-title">WATCHTOWER TRAIL</h2>
+          </div>
+
           <div class="shift-brand-block">
-            <h1 class="game-logo">MIDNIGHT PINES</h1>
+            <div class="game-logo">MIDNIGHT PINES</div>
             <p class="game-tagline">LOOKOUT STATION NO. 4 &bull; HOLD UNTIL DAWN</p>
           </div>
 
@@ -122,6 +204,19 @@
               <div id="night-loadout-summary" class="night-loadout-summary">
                 PUMP SHOTGUN &bull; STANDARD HALOGEN
               </div>
+              <div id="night-mutator-row" class="night-mutator-row hidden">
+                <span id="night-mutator-badge" class="mutator-badge">DENSE FOG</span>
+                <span id="night-mutator-desc" class="mutator-desc">-15% Beam Range &bull; +30% Salvage</span>
+                <button
+                  id="btn-reroll-mutator"
+                  class="mutator-reroll-btn"
+                  type="button"
+                  title="Cycle Nightly Condition"
+                >
+                  &#8635;
+                </button>
+              </div>
+              <div id="trail-provisions-row" class="trail-provisions-row"></div>
             </div>
 
             <button id="btn-start-shift" class="plate-btn plate-yellow" type="button">
@@ -130,95 +225,148 @@
           </div>
         </div>
 
-        <!-- TAB 2: GEAR & ARMORY -->
-        <div id="tab-pane-gear" class="hub-tab-pane solid-tab-pane hidden">
-          <div class="pane-header-row">
-            <h2 class="pane-title">GEAR &amp; ARMORY</h2>
-            <div class="subtab-bar">
-              <button
-                id="subtab-btn-loadout"
-                class="subtab-btn is-active"
-                type="button"
-              >
-                LOADOUT
-              </button>
-              <button id="subtab-btn-armory" class="subtab-btn" type="button">
-                ARMORY
-              </button>
-            </div>
-          </div>
-
-          <div id="gear-subpane-loadout" class="hub-scroll-pane"></div>
-          <div id="gear-subpane-armory" class="hub-scroll-pane hidden"></div>
-        </div>
-
-        <!-- TAB 3: BOUNTIES & FIELD GUIDE -->
-        <div id="tab-pane-bounties" class="hub-tab-pane solid-tab-pane hidden">
-          <div class="pane-header-row">
-            <h2 class="pane-title">WARDEN LOGS</h2>
-            <div class="subtab-bar">
-              <button
-                id="subtab-btn-bounties"
-                class="subtab-btn is-active"
-                type="button"
-              >
-                BOUNTIES
-              </button>
-              <button id="subtab-btn-guide" class="subtab-btn" type="button">
-                FIELD GUIDE
-              </button>
-            </div>
-          </div>
-
-          <div id="bounties-subpane-missions" class="hub-scroll-pane"></div>
-          <div id="bounties-subpane-guide" class="hub-scroll-pane hidden"></div>
-        </div>
-
-        <!-- TAB 4: SUPPLY SHOP -->
-        <div id="tab-pane-shop" class="hub-tab-pane solid-tab-pane hidden">
-          <div class="pane-header-row">
-            <h2 class="pane-title">SUPPLY SHOP</h2>
+        <!-- ==================== BUILDING: MILLER'S GUNSMITH & GENERAL STORE ==================== -->
+        <div id="building-miller" class="hub-tab-pane solid-tab-pane building-pane hidden" data-building="miller">
+          <div class="building-header">
+            <button class="btn-back-town" type="button">&#8592; TOWN</button>
+            <h2 class="pane-title">MILLER'S GUNSMITH</h2>
             <span id="shop-adfree-badge" class="adfree-chip hidden">AD-FREE VIP</span>
           </div>
 
-          <div id="shop-scroll-content" class="hub-scroll-pane"></div>
+          <div id="miller-npc-banner" class="npc-banner">
+            <span id="miller-portrait" class="npc-portrait"></span>
+            <div class="npc-copy">
+              <div class="npc-name-row">
+                <span class="npc-name">OLD MAN MILLER</span>
+                <span class="npc-role">GUNSMITH &bull; EST. 1931</span>
+              </div>
+              <p id="miller-line" class="npc-line">"Wipe your boots, ranger."</p>
+            </div>
+          </div>
+
+          <div class="building-subtabs">
+            <button class="subtab-btn is-active" type="button" data-building-sub="miller:loadout">LOADOUT</button>
+            <button class="subtab-btn" type="button" data-building-sub="miller:armory">ARMORY</button>
+            <button class="subtab-btn" type="button" data-building-sub="miller:shop">
+              SUPPLY SHOP<span id="dot-sub-shop" class="notif-dot sub-dot hidden"></span>
+            </button>
+          </div>
+
+          <div id="gear-subpane-loadout" class="hub-scroll-pane" data-sub-pane="miller:loadout"></div>
+          <div id="gear-subpane-armory" class="hub-scroll-pane hidden" data-sub-pane="miller:armory"></div>
+          <div id="shop-scroll-content" class="hub-scroll-pane hidden" data-sub-pane="miller:shop"></div>
         </div>
 
-        <!-- Bottom 4-Tab Navigation Bar -->
-        <nav class="hub-bottom-nav" aria-label="Main Hub Navigation">
-          <button
-            id="nav-tab-shift"
-            class="hub-nav-btn is-active"
-            type="button"
-            data-tab="shift"
-          >
-            <span id="nav-icon-shift" class="nav-icon"></span>
-            <span class="nav-label">SHIFT</span>
-          </button>
+        <!-- ==================== BUILDING: RANGER CABIN / LOCKER ==================== -->
+        <div id="building-cabin" class="hub-tab-pane solid-tab-pane building-pane hidden" data-building="cabin">
+          <div class="building-header">
+            <button class="btn-back-town" type="button">&#8592; TOWN</button>
+            <h2 class="pane-title">RANGER CABIN</h2>
+          </div>
 
-          <button id="nav-tab-gear" class="hub-nav-btn" type="button" data-tab="gear">
-            <span id="dot-gear" class="notif-dot hidden"></span>
-            <span id="nav-icon-gear" class="nav-icon"></span>
-            <span class="nav-label">GEAR</span>
-          </button>
+          <div class="cabin-hero">
+            <span id="cabin-avatar-preview" class="cabin-avatar-preview"></span>
+            <div class="cabin-hero-copy">
+              <span id="cabin-hero-callsign" class="npc-name">WARDEN-04</span>
+              <span id="cabin-hero-outfit" class="npc-role">RANGER PARKA &bull; CANVAS CAP</span>
+              <span class="npc-line">Your locker. Everything you wear here walks the street &amp; climbs the tower with you.</span>
+            </div>
+          </div>
 
-          <button
-            id="nav-tab-bounties"
-            class="hub-nav-btn"
-            type="button"
-            data-tab="bounties"
-          >
-            <span id="dot-bounties" class="notif-dot hidden"></span>
-            <span id="nav-icon-bounties" class="nav-icon"></span>
-            <span class="nav-label">BOUNTIES</span>
-          </button>
+          <div class="building-subtabs">
+            <button class="subtab-btn is-active" type="button" data-building-sub="cabin:looks">LOCKER</button>
+            <button class="subtab-btn" type="button" data-building-sub="cabin:skills">
+              SKILLS<span id="dot-sub-skills" class="notif-dot sub-dot hidden"></span>
+            </button>
+            <button class="subtab-btn" type="button" data-building-sub="cabin:dossier">DOSSIER</button>
+          </div>
 
-          <button id="nav-tab-shop" class="hub-nav-btn" type="button" data-tab="shop">
-            <span id="dot-shop" class="notif-dot hidden"></span>
-            <span id="nav-icon-shop" class="nav-icon"></span>
-            <span class="nav-label">SHOP</span>
-          </button>
-        </nav>
+          <div id="cabin-subpane-looks" class="hub-scroll-pane" data-sub-pane="cabin:looks">
+            <div id="cabin-wardrobe" class="stack-block"></div>
+            <div id="gear-subpane-cosmetics" class="stack-block"></div>
+          </div>
+
+          <div id="cabin-subpane-skills" class="cabin-skills-pane hidden" data-sub-pane="cabin:skills">
+            <div class="skills-header-right skills-header-row">
+              <span id="skills-points-chip" class="skills-pts-chip">2 PTS</span>
+              <button id="btn-respec-skills" class="subtab-btn" type="button">RESET</button>
+            </div>
+            <div class="skill-branch-bar">
+              <button id="branch-btn-marksman" class="branch-btn is-active" type="button" data-branch="marksman">
+                MARKSMAN
+              </button>
+              <button id="branch-btn-pyromancer" class="branch-btn" type="button" data-branch="pyromancer">
+                PYRO
+              </button>
+              <button id="branch-btn-watchman" class="branch-btn" type="button" data-branch="watchman">
+                WATCHMAN
+              </button>
+            </div>
+            <div id="skills-scroll-content" class="hub-scroll-pane"></div>
+          </div>
+
+          <div id="cabin-subpane-dossier" class="hub-scroll-pane hidden" data-sub-pane="cabin:dossier"></div>
+        </div>
+
+        <!-- ==================== BUILDING: THE LAST LIGHT DINER ==================== -->
+        <div id="building-diner" class="hub-tab-pane solid-tab-pane building-pane hidden" data-building="diner">
+          <div class="building-header">
+            <button class="btn-back-town" type="button">&#8592; TOWN</button>
+            <h2 class="pane-title">LAST LIGHT DINER</h2>
+          </div>
+
+          <div id="diner-npc-banner" class="npc-banner npc-banner-diner">
+            <span id="diner-npc-portrait" class="npc-portrait"></span>
+            <div class="npc-copy">
+              <div class="npc-name-row">
+                <span id="diner-npc-name" class="npc-name">MARGE</span>
+                <span id="diner-npc-role" class="npc-role">DINER OWNER</span>
+              </div>
+              <p id="diner-npc-line" class="npc-line">"Coffee's hot."</p>
+              <div class="npc-actions">
+                <button id="btn-diner-talk" class="action-chip-btn" type="button">TALK</button>
+                <button id="btn-diner-next" class="action-chip-btn btn-secondary-shell" type="button">NEXT BOOTH &#9656;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="building-subtabs building-subtabs-4">
+            <button class="subtab-btn is-active" type="button" data-building-sub="diner:provisions">PROVISIONS</button>
+            <button class="subtab-btn" type="button" data-building-sub="diner:dispatch">DISPATCH</button>
+            <button class="subtab-btn" type="button" data-building-sub="diner:outpost">
+              OUTPOST<span id="dot-sub-outpost" class="notif-dot sub-dot hidden"></span>
+            </button>
+            <button class="subtab-btn" type="button" data-building-sub="diner:ranks">RANKS</button>
+          </div>
+
+          <div id="diner-subpane-provisions" class="hub-scroll-pane" data-sub-pane="diner:provisions"></div>
+          <div id="diner-subpane-dispatch" class="hub-scroll-pane hidden" data-sub-pane="diner:dispatch"></div>
+          <div id="outpost-subpane-guild" class="hub-scroll-pane hidden" data-sub-pane="diner:outpost"></div>
+          <div id="outpost-subpane-ranks" class="hub-scroll-pane hidden" data-sub-pane="diner:ranks"></div>
+        </div>
+
+        <!-- ==================== BUILDING: SHERIFF'S BULLETIN BOARD ==================== -->
+        <div id="building-sheriff" class="hub-tab-pane solid-tab-pane building-pane hidden" data-building="sheriff">
+          <div class="building-header">
+            <button class="btn-back-town" type="button">&#8592; TOWN</button>
+            <h2 class="pane-title">SHERIFF'S BOARD</h2>
+          </div>
+
+          <div class="sheriff-notice">
+            <span class="sheriff-star">&#9733;</span>
+            <span>HOLLOW CREEK SHERIFF DEPT. &mdash; POSTED BOUNTIES, CURFEW NOTICES &amp; CRYPTID SIGHTINGS</span>
+          </div>
+
+          <div class="building-subtabs">
+            <button class="subtab-btn is-active" type="button" data-building-sub="sheriff:bounties">
+              BOUNTIES<span id="dot-sub-bounties" class="notif-dot sub-dot hidden"></span>
+            </button>
+            <button class="subtab-btn" type="button" data-building-sub="sheriff:guide">FIELD GUIDE</button>
+          </div>
+
+          <div id="bounties-subpane-missions" class="hub-scroll-pane" data-sub-pane="sheriff:bounties"></div>
+          <div id="bounties-subpane-guide" class="hub-scroll-pane hidden" data-sub-pane="sheriff:guide"></div>
+        </div>
       </section>
 
       <!-- ==================== IN-GAME HUD ==================== -->
@@ -232,12 +380,17 @@
                 type="button"
                 aria-label="Pause Shift"
               ></button>
-              <div class="hud-salvage-readout" id="hud-salvage">SALVAGE: 0</div>
+              <div class="hud-salvage-stack">
+                <div class="hud-salvage-readout" id="hud-salvage">SALVAGE: 0</div>
+                <div class="hud-combo-badge hidden" id="hud-combo-badge">FOCUS x1.5 &bull; 5</div>
+              </div>
             </div>
 
             <div class="hud-right-titles">
               <span class="hud-brand">MIDNIGHT PINES</span>
               <span class="hud-wave-readout" id="hud-wave">NIGHT 1</span>
+              <span class="hud-mutator-pill hidden" id="hud-mutator-pill">DENSE FOG</span>
+              <span class="hud-provisions hidden" id="hud-provisions"></span>
             </div>
           </div>
 
@@ -264,6 +417,18 @@
           <span class="ftue-arrows">&#8596;</span>
           <span>DRAG TO AIM BEAM</span>
         </div>
+
+        <!-- v4.5 Generator Sputter: tactile crank (3 taps or pop a Flare) -->
+        <button
+          id="btn-crank-generator"
+          class="crank-generator-btn hud-interactive hidden"
+          type="button"
+          aria-label="Crank Generator"
+        >
+          <span class="crank-icon" aria-hidden="true">&#9881;</span>
+          <span class="crank-label">CRANK GENERATOR</span>
+          <span id="crank-count" class="crank-count">3 LEFT</span>
+        </button>
 
         <!-- Active Ability: FLARE -->
         <div class="flare-dock">
@@ -318,7 +483,7 @@
       <section id="modal-settings" class="overlay-screen dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
           <h2 class="modal-title-sage">STATION SETTINGS</h2>
-          <p class="modal-subtitle-gold">LOOKOUT CONFIG v2.5</p>
+          <p class="modal-subtitle-gold">LOOKOUT CONFIG v4.6</p>
         </header>
 
         <div class="modal-card-box slate-card">
@@ -392,12 +557,38 @@
             <span class="plate-inner">RETRY SHIFT</span>
           </button>
           <button id="btn-return-hub" class="plate-btn plate-slate" type="button">
-            <span class="plate-inner">WATCHTOWER HUB</span>
+            <span class="plate-inner">BACK TO HOLLOW CREEK</span>
           </button>
           <button id="btn-ad-double" class="plate-btn plate-crimson" type="button">
             <span id="ad-progress-fill" class="ad-progress-fill" aria-hidden="true"></span>
             <span id="ad-btn-label" class="plate-inner">2X SALVAGE (AD)</span>
           </button>
+        </div>
+      </section>
+
+      <!-- ==================== RANGER PROFILE CUSTOMIZER MODAL ==================== -->
+      <section id="screen-profile" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+        <div class="modal-sheet slate-card">
+          <div class="modal-sheet-header">
+            <h2 class="pane-title">RANGER DOSSIER</h2>
+            <button id="btn-close-profile" class="subtab-btn" type="button">CLOSE</button>
+          </div>
+          <div id="profile-modal-body" class="modal-scroll-body"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SEASON 1 WATCH PASS MODAL ==================== -->
+      <section id="screen-watchpass" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+        <div class="modal-sheet slate-card">
+          <div class="modal-sheet-header">
+            <div>
+              <h2 class="pane-title">S1: WHITEOUT WATCH</h2>
+              <div id="watchpass-xp-sub" class="modal-subtitle">0 XP &bull; TIER 0 / 10</div>
+            </div>
+            <button id="btn-close-watchpass" class="subtab-btn" type="button">CLOSE</button>
+          </div>
+          <div id="watchpass-premium-bar" class="watchpass-premium-bar"></div>
+          <div id="watchpass-tiers-list" class="modal-scroll-body"></div>
         </div>
       </section>
 
@@ -415,6 +606,12 @@
           </button>
         </div>
       </section>
+
+      <!-- ==================== v4.6 VIEWPORT POST-FX (vignette + film grain, click-through) ==================== -->
+      <div id="post-fx" class="post-fx" aria-hidden="true">
+        <div class="post-fx-vignette"></div>
+        <div class="post-fx-grain"></div>
+      </div>
     </main>
 
   </body>
