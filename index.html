@@ -19,8 +19,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-Co6moCAu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BUZlxp0m.css">
+    <script type="module" crossorigin src="./assets/index-C6vqj-Ko.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CyL-7G5a.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -98,10 +98,12 @@
                   <span id="hub-callsign" class="ranger-callsign">WARDEN-04</span>
                   <span id="hub-level-badge" class="ranger-lvl-tag">LV.1</span>
                 </span>
+                <span id="hub-ranger-title" class="ranger-title-sub">ROOKIE LOOKOUT</span>
                 <span class="ranger-xp-track">
                   <span id="hub-xp-fill" class="ranger-xp-fill"></span>
                 </span>
               </span>
+              <span id="hub-showcase-strip" class="hub-showcase-strip" aria-hidden="true"></span>
             </button>
 
             <button id="btn-open-watchpass" class="watchpass-pill" type="button">
@@ -119,11 +121,11 @@
             <span id="town-morale-chip" class="town-morale-chip">MORALE 0 &bull; SHUTTERED</span>
           </div>
 
-          <button id="landmark-trail" class="landmark landmark-trail" type="button" data-landmark="trail" aria-label="Watchtower Trail: start a shift">
+          <button id="landmark-trail" class="landmark landmark-trail" type="button" data-landmark="trail" aria-label="Watchtower Trail: open campaign map">
             <span class="landmark-sign landmark-sign-primary">
               <span id="dot-landmark-trail" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">WATCHTOWER TRAIL</span>
-              <span class="landmark-sign-sub">&#9650; START SHIFT</span>
+              <span class="landmark-sign-sub">&#9650; CAMPAIGN MAP</span>
             </span>
           </button>
 
@@ -131,7 +133,7 @@
             <span class="landmark-sign">
               <span id="dot-landmark-miller" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">GUNSMITH</span>
-              <span class="landmark-sign-sub">GEAR &bull; ARMORY &bull; SHOP</span>
+              <span class="landmark-sign-sub">5-SLOT GEAR &bull; SHOP</span>
             </span>
           </button>
 
@@ -147,7 +149,7 @@
             <span class="landmark-sign">
               <span id="dot-landmark-cabin" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">RANGER CABIN</span>
-              <span class="landmark-sign-sub">LOOKS &bull; SKILLS</span>
+              <span class="landmark-sign-sub">LOCKER &bull; SKILL TREE</span>
             </span>
           </button>
 
@@ -162,41 +164,46 @@
           <div id="town-hint" class="town-hint">TAP A BUILDING &bull; WALK THE STREET</div>
         </div>
 
-        <!-- ==================== BUILDING: WATCHTOWER TRAIL (SHIFT SELECT) ==================== -->
-        <div id="building-trail" class="hub-tab-pane building-pane trail-pane hidden" data-building="trail">
+        <!-- ==================== BUILDING: WATCHTOWER TRAIL (TOPOGRAPHICAL CAMPAIGN MAP) ==================== -->
+        <div id="building-trail" class="hub-tab-pane solid-tab-pane building-pane trail-map-pane hidden" data-building="trail">
           <div class="building-header">
-            <button class="btn-back-town" type="button">&#8592; BACK TO TOWN</button>
-            <h2 class="pane-title">WATCHTOWER TRAIL</h2>
+            <button class="btn-back-town" type="button">&#8592; TOWN</button>
+            <h2 class="pane-title">CAMPAIGN MAP</h2>
+            <span id="map-cleared-chip" class="skills-pts-chip">0/5 SECURED</span>
           </div>
 
-          <div class="shift-brand-block">
-            <div class="game-logo">MIDNIGHT PINES</div>
-            <p class="game-tagline">LOOKOUT STATION NO. 4 &bull; HOLD UNTIL DAWN</p>
+          <div id="topo-map-scroll" class="topo-map-scroll">
+            <canvas id="campaign-map-canvas" class="campaign-map-canvas" width="540" height="920"></canvas>
           </div>
 
-          <div class="shift-bottom-dock">
-            <!-- Night Selector -->
-            <div class="night-selector-card slate-card">
+          <div class="topo-dossier-dock">
+            <div class="night-selector-card slate-card topo-dossier-card">
               <div class="night-selector-row">
                 <button
                   id="btn-night-prev"
                   class="night-arrow-btn"
                   type="button"
-                  aria-label="Previous Night"
+                  aria-label="Previous Sector"
                 >
                   &#9664;
                 </button>
                 <div class="night-selector-info">
-                  <div id="night-sel-title" class="night-sel-title">NIGHT 1: PINE FOG</div>
+                  <div class="dossier-title-line">
+                    <span id="night-sel-title" class="night-sel-title">TOWER 01: PINE RIDGE</span>
+                    <span id="dossier-status-pill" class="mini-tag">ACTIVE</span>
+                  </div>
                   <div id="night-sel-mod" class="night-sel-mod">
-                    Baseline visibility &amp; standard threat
+                    PINE FOG &bull; VALLEY FIREFLIES
+                  </div>
+                  <div id="dossier-threat" class="dossier-threat-line">
+                    THREAT: STANDARD SWARM (STALKERS &amp; CRAWLERS)
                   </div>
                 </div>
                 <button
                   id="btn-night-next"
                   class="night-arrow-btn"
                   type="button"
-                  aria-label="Next Night"
+                  aria-label="Next Sector"
                 >
                   &#9654;
                 </button>
@@ -220,7 +227,7 @@
             </div>
 
             <button id="btn-start-shift" class="plate-btn plate-yellow" type="button">
-              <span class="plate-inner">START SHIFT</span>
+              <span class="plate-inner">DEPLOY TO TOWER</span>
             </button>
           </div>
         </div>
@@ -245,7 +252,7 @@
           </div>
 
           <div class="building-subtabs">
-            <button class="subtab-btn is-active" type="button" data-building-sub="miller:loadout">LOADOUT</button>
+            <button class="subtab-btn is-active" type="button" data-building-sub="miller:loadout">5-SLOT GEAR</button>
             <button class="subtab-btn" type="button" data-building-sub="miller:armory">ARMORY</button>
             <button class="subtab-btn" type="button" data-building-sub="miller:shop">
               SUPPLY SHOP<span id="dot-sub-shop" class="notif-dot sub-dot hidden"></span>
@@ -268,15 +275,15 @@
             <span id="cabin-avatar-preview" class="cabin-avatar-preview"></span>
             <div class="cabin-hero-copy">
               <span id="cabin-hero-callsign" class="npc-name">WARDEN-04</span>
-              <span id="cabin-hero-outfit" class="npc-role">RANGER PARKA &bull; CANVAS CAP</span>
-              <span class="npc-line">Your locker. Everything you wear here walks the street &amp; climbs the tower with you.</span>
+              <span id="cabin-hero-outfit" class="npc-role">FORESTRY PARKA &bull; SMOKEY HAT</span>
+              <span class="npc-line">Your locker, visual skill tree &amp; badge showcase.</span>
             </div>
           </div>
 
           <div class="building-subtabs">
             <button class="subtab-btn is-active" type="button" data-building-sub="cabin:looks">LOCKER</button>
             <button class="subtab-btn" type="button" data-building-sub="cabin:skills">
-              SKILLS<span id="dot-sub-skills" class="notif-dot sub-dot hidden"></span>
+              SKILL TREE<span id="dot-sub-skills" class="notif-dot sub-dot hidden"></span>
             </button>
             <button class="subtab-btn" type="button" data-building-sub="cabin:dossier">DOSSIER</button>
           </div>
@@ -288,18 +295,18 @@
 
           <div id="cabin-subpane-skills" class="cabin-skills-pane hidden" data-sub-pane="cabin:skills">
             <div class="skills-header-right skills-header-row">
-              <span id="skills-points-chip" class="skills-pts-chip">2 PTS</span>
-              <button id="btn-respec-skills" class="subtab-btn" type="button">RESET</button>
+              <span id="skills-points-chip" class="skills-pts-chip">0 PTS</span>
+              <button id="btn-respec-skills" class="subtab-btn" type="button">RESET TREE</button>
             </div>
             <div class="skill-branch-bar">
               <button id="branch-btn-marksman" class="branch-btn is-active" type="button" data-branch="marksman">
                 MARKSMAN
               </button>
-              <button id="branch-btn-pyromancer" class="branch-btn" type="button" data-branch="pyromancer">
-                PYRO
+              <button id="branch-btn-arsonist" class="branch-btn" type="button" data-branch="arsonist">
+                ARSONIST
               </button>
-              <button id="branch-btn-watchman" class="branch-btn" type="button" data-branch="watchman">
-                WATCHMAN
+              <button id="branch-btn-warden" class="branch-btn" type="button" data-branch="warden">
+                WARDEN
               </button>
             </div>
             <div id="skills-scroll-content" class="hub-scroll-pane"></div>
@@ -388,11 +395,15 @@
 
             <div class="hud-right-titles">
               <span class="hud-brand">MIDNIGHT PINES</span>
-              <span class="hud-wave-readout" id="hud-wave">NIGHT 1</span>
+              <span class="hud-wave-readout" id="hud-wave">TOWER 01</span>
+              <span class="hud-player-title" id="hud-player-title">WARDEN-04 &bull; ROOKIE LOOKOUT</span>
               <span class="hud-mutator-pill hidden" id="hud-mutator-pill">DENSE FOG</span>
               <span class="hud-provisions hidden" id="hud-provisions"></span>
             </div>
           </div>
+
+          <!-- v5.0 Active Player Buff & Debuff HUD Strip -->
+          <div id="hud-status-strip" class="hud-status-strip"></div>
 
           <!-- Night 5 / Boss Health Bar -->
           <div id="boss-bar-container" class="boss-bar-container hidden">
@@ -453,7 +464,7 @@
       <section id="screen-pause" class="overlay-screen dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
           <h2 class="modal-title-sage">SHIFT PAUSED</h2>
-          <p id="pause-subtitle" class="modal-subtitle-gold">NIGHT 1</p>
+          <p id="pause-subtitle" class="modal-subtitle-gold">TOWER 01</p>
         </header>
 
         <div class="modal-card-box slate-card">
@@ -483,7 +494,7 @@
       <section id="modal-settings" class="overlay-screen dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
           <h2 class="modal-title-sage">STATION SETTINGS</h2>
-          <p class="modal-subtitle-gold">LOOKOUT CONFIG v4.6</p>
+          <p class="modal-subtitle-gold">LOOKOUT CONFIG v5.0</p>
         </header>
 
         <div class="modal-card-box slate-card">
