@@ -9,9 +9,16 @@
     <meta name="theme-color" content="#070908" />
     <meta
       name="description"
-      content="MIDNIGHT PINES — Dark Appalachian folk-horror 2D roguelike tower defense. Equip your watchtower, survive 5 nights of storms, and hold until dawn."
+      content="MIDNIGHT PINES — Dark Appalachian folk-horror watchtower survival RPG. Sweep the halogen spotlight, forge 38 gear items, secure 5 watchtower sectors, and brave The Deep Hollow."
     />
-    <link rel="icon" href="data:," />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MIDNIGHT PINES" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='19,3 45,3 61,19 61,45 45,61 19,61 3,45 3,19' fill='%23070908' stroke='%23d4af37' stroke-width='3'/%3E%3Cpath d='M27,26 C19,22 14,15 13,8 C15,14 19,18 24,20 C22,14 23,9 26,7 C26,13 28,18 30,22 Z' fill='%23e8dcc4'/%3E%3Cpath d='M37,26 C45,22 50,15 51,8 C49,14 45,18 40,20 C42,14 41,9 38,7 C38,13 36,18 34,22 Z' fill='%23e8dcc4'/%3E%3Cpolygon points='36,31 59,17 59,36 36,34' fill='%23fff3b0' fill-opacity='0.65'/%3E%3Cpolygon points='21,29 32,23 43,29' fill='%23070908' stroke='%23d4af37' stroke-width='1.8'/%3E%3Crect x='25' y='29' width='14' height='7' fill='%23fff3b0' stroke='%23070908' stroke-width='1.5'/%3E%3Cline x1='26' y1='37' x2='22' y2='57' stroke='%23d4af37' stroke-width='2.4'/%3E%3Cline x1='38' y1='37' x2='42' y2='57' stroke='%23d4af37' stroke-width='2.4'/%3E%3Cline x1='25' y1='45' x2='39' y2='45' stroke='%23d4af37' stroke-width='1.8'/%3E%3Ccircle cx='28.5' cy='20.5' r='1.5' fill='%23f59e0b'/%3E%3Ccircle cx='35.5' cy='20.5' r='1.5' fill='%23f59e0b'/%3E%3C/svg%3E"
+    />
     <title>MIDNIGHT PINES</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,8 +26,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-CLIgVdoK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cd4oVZtD.css">
+    <script type="module" crossorigin src="./assets/index-B150qamv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D0NDhJUc.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -65,6 +72,17 @@
             >
               <span id="icon-shells" class="currency-icon icon-silver"></span>
               <span id="hub-shells-val" class="currency-val">25</span>
+              <span class="currency-plus">+</span>
+            </button>
+            <button
+              id="btn-open-fuel"
+              class="currency-pill currency-pill-btn fuel-pill-btn"
+              type="button"
+              title="Lantern Fuel — Tap to refill or toggle Energy mode ON/OFF"
+            >
+              <span id="icon-fuel" class="currency-icon icon-fuel"></span>
+              <span id="hub-fuel-val" class="currency-val">30/30</span>
+              <span id="hub-fuel-sub" class="fuel-pill-timer hidden"></span>
               <span class="currency-plus">+</span>
             </button>
           </div>
@@ -256,9 +274,14 @@
                 <div id="trail-provisions-row" class="trail-provisions-row"></div>
               </div>
 
-              <button id="btn-start-shift" class="plate-btn plate-yellow" type="button">
-                <span class="plate-inner">DEPLOY TO TOWER</span>
-              </button>
+              <div class="trail-deploy-actions">
+                <button id="btn-quick-patrol" class="plate-btn plate-slate quick-patrol-btn hidden" type="button">
+                  <span id="btn-quick-patrol-lbl" class="plate-inner">QUICK-PATROL &bull; 10 FUEL</span>
+                </button>
+                <button id="btn-start-shift" class="plate-btn plate-yellow" type="button">
+                  <span id="btn-start-shift-lbl" class="plate-inner">DEPLOY TO TOWER &bull; 5 FUEL</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -550,10 +573,10 @@
       </section>
 
       <!-- ==================== SETTINGS MODAL (FROM HUB) ==================== -->
-      <section id="modal-settings" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+      <section id="modal-settings" class="overlay-screen modal-tier-high dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
           <h2 class="modal-title-sage">STATION SETTINGS</h2>
-          <p class="modal-subtitle-gold">LOOKOUT CONFIG v6.0</p>
+          <p class="modal-subtitle-gold">LOOKOUT CONFIG v6.3</p>
         </header>
 
         <div class="modal-card-box slate-card">
@@ -565,6 +588,14 @@
             <button id="btn-set-haptics" class="toggle-row-btn" type="button">
               <span>HAPTIC VIBRATION</span>
               <span id="set-haptics-state" class="toggle-pill is-on">ON</span>
+            </button>
+            <button id="btn-restore-purchases" class="toggle-row-btn" type="button">
+              <span>RESTORE PURCHASES</span>
+              <span id="restore-purchases-state" class="toggle-pill">SYNC</span>
+            </button>
+            <button id="btn-set-energy" class="toggle-row-btn" type="button">
+              <span>DEV / PLAYTEST: LANTERN FUEL</span>
+              <span id="set-energy-state" class="toggle-pill is-on">ON</span>
             </button>
             <div class="reset-zone">
               <button id="btn-reset-save" class="danger-reset-btn" type="button">
@@ -605,6 +636,7 @@
         </header>
 
         <div id="end-first-clear-box" class="end-bonus-box slate-card rarity-RARE hidden"></div>
+        <div id="end-boss-loot-box" class="end-bonus-box slate-card rarity-EPIC hidden"></div>
         <div id="end-milestones-box" class="end-bonus-box slate-card hidden"></div>
 
         <div class="summary-panel">
@@ -640,7 +672,7 @@
       </section>
 
       <!-- ==================== v6.0 INSPECT RANGER PAPER-DOLL MODAL ==================== -->
-      <section id="modal-inspect" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+      <section id="modal-inspect" class="overlay-screen modal-tier-high dim-backdrop hidden" aria-modal="true">
         <div class="modal-sheet inspect-sheet slate-card">
           <div class="modal-sheet-header">
             <h2 class="pane-title">INSPECT RANGER</h2>
@@ -656,7 +688,7 @@
       </section>
 
       <!-- ==================== RANGER PROFILE CUSTOMIZER MODAL ==================== -->
-      <section id="screen-profile" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+      <section id="screen-profile" class="overlay-screen modal-tier-high dim-backdrop hidden" aria-modal="true">
         <div class="modal-sheet slate-card">
           <div class="modal-sheet-header">
             <h2 class="pane-title">RANGER DOSSIER</h2>
@@ -667,7 +699,7 @@
       </section>
 
       <!-- ==================== SEASON 1 WATCH PASS MODAL ==================== -->
-      <section id="screen-watchpass" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+      <section id="screen-watchpass" class="overlay-screen modal-tier-high dim-backdrop hidden" aria-modal="true">
         <div class="modal-sheet slate-card">
           <div class="modal-sheet-header">
             <div>
@@ -681,8 +713,39 @@
         </div>
       </section>
 
+      <!-- ==================== v6.3 LANTERN KEROSENE DEPOT (COMMERCIAL REFILL STATION) ==================== -->
+      <section id="modal-fuel" class="overlay-screen modal-tier-high dim-backdrop hidden" aria-modal="true">
+        <div class="modal-sheet slate-card fuel-modal-panel">
+          <div class="modal-sheet-header">
+            <div>
+              <h2 class="pane-title">KEROSENE DEPOT</h2>
+              <div id="fuel-mode-chip" class="modal-subtitle">WATCHTOWER RATION STATION</div>
+            </div>
+            <button id="btn-close-fuel" class="subtab-btn" type="button">CLOSE</button>
+          </div>
+
+          <div id="fuel-alert-banner" class="fuel-alert-banner hidden"></div>
+
+          <div class="fuel-tank-hero slate-card">
+            <div class="fuel-tank-top">
+              <span id="fuel-hero-icon" class="fuel-hero-icon"></span>
+              <div class="fuel-tank-copy">
+                <div class="fuel-tank-kicker">WATCHTOWER LANTERN RATIONS</div>
+                <div id="fuel-modal-gauge" class="fuel-tank-val">30 / 30 FUEL</div>
+                <div id="fuel-modal-timer" class="fuel-tank-sub">TANK FULL &bull; +1 EVERY 8:00</div>
+              </div>
+            </div>
+            <div class="fuel-bar-track">
+              <div id="fuel-modal-bar" class="fuel-bar-fill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div id="fuel-modal-body" class="modal-scroll-body fuel-scroll-pane"></div>
+        </div>
+      </section>
+
       <!-- ==================== REWARDED BROADCAST / CRATE MODAL ==================== -->
-      <section id="modal-popup" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+      <section id="modal-popup" class="overlay-screen modal-tier-top dim-backdrop hidden" aria-modal="true">
         <div class="popup-dialog slate-card">
           <div id="popup-icon-wrap" class="popup-icon-wrap"></div>
           <h3 id="popup-title" class="popup-title">FIELD CRATE</h3>
@@ -696,10 +759,9 @@
         </div>
       </section>
 
-      <!-- ==================== v4.6 VIEWPORT POST-FX (vignette + film grain, click-through) ==================== -->
+      <!-- ==================== VIEWPORT VIGNETTE (canvas handles grain; zero TBDR blend readback) ==================== -->
       <div id="post-fx" class="post-fx" aria-hidden="true">
         <div class="post-fx-vignette"></div>
-        <div class="post-fx-grain"></div>
       </div>
     </main>
 
