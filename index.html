@@ -19,8 +19,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-DHvhTjg8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CyL-7G5a.css">
+    <script type="module" crossorigin src="./assets/index-CLIgVdoK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cd4oVZtD.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -91,12 +91,13 @@
         <div id="town-overlay" class="town-overlay">
           <!-- Ranger Profile & Watch Pass Strip -->
           <div class="ranger-strip town-ranger-strip">
-            <button id="btn-open-profile" class="ranger-profile-pill" type="button">
+            <button id="btn-open-profile" class="ranger-profile-pill" type="button" title="Inspect Ranger Gear &amp; Stats">
               <span id="hub-avatar-slot" class="ranger-avatar-slot"></span>
               <span class="ranger-meta">
                 <span class="ranger-name-row">
                   <span id="hub-callsign" class="ranger-callsign">WARDEN-04</span>
                   <span id="hub-level-badge" class="ranger-lvl-tag">LV.1</span>
+                  <span id="hub-gs-badge" class="ranger-gs-tag">GS 280</span>
                 </span>
                 <span id="hub-ranger-title" class="ranger-title-sub">ROOKIE LOOKOUT</span>
                 <span class="ranger-xp-track">
@@ -109,7 +110,7 @@
             <button id="btn-open-watchpass" class="watchpass-pill" type="button">
               <span id="dot-watchpass" class="notif-dot hidden"></span>
               <span class="wp-title">WATCH PASS</span>
-              <span id="hub-wp-tier" class="wp-tier">TIER 0/10</span>
+              <span id="hub-wp-tier" class="wp-tier">TIER 0/20</span>
             </button>
           </div>
 
@@ -121,11 +122,11 @@
             <span id="town-morale-chip" class="town-morale-chip">MORALE 0 &bull; SHUTTERED</span>
           </div>
 
-          <button id="landmark-trail" class="landmark landmark-trail" type="button" data-landmark="trail" aria-label="Watchtower Trail: open campaign map">
+          <button id="landmark-trail" class="landmark landmark-trail" type="button" data-landmark="trail" aria-label="Watchtower Trail: open campaign map and Deep Hollow">
             <span class="landmark-sign landmark-sign-primary">
               <span id="dot-landmark-trail" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">WATCHTOWER TRAIL</span>
-              <span class="landmark-sign-sub">&#9650; CAMPAIGN MAP</span>
+              <span class="landmark-sign-sub">&#9650; CAMPAIGN &bull; DEEP HOLLOW</span>
             </span>
           </button>
 
@@ -133,7 +134,7 @@
             <span class="landmark-sign">
               <span id="dot-landmark-miller" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">GUNSMITH</span>
-              <span class="landmark-sign-sub">5-SLOT GEAR &bull; SHOP</span>
+              <span class="landmark-sign-sub">7-SLOT GEAR &bull; FORGE &bull; SHOP</span>
             </span>
           </button>
 
@@ -141,7 +142,7 @@
             <span class="landmark-sign">
               <span id="dot-landmark-diner" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">LAST LIGHT DINER</span>
-              <span class="landmark-sign-sub">BUFFS &bull; DISPATCH &bull; OUTPOST</span>
+              <span class="landmark-sign-sub">BUFFS &bull; CURIOS &bull; OUTPOST</span>
             </span>
           </button>
 
@@ -149,7 +150,7 @@
             <span class="landmark-sign">
               <span id="dot-landmark-cabin" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">RANGER CABIN</span>
-              <span class="landmark-sign-sub">LOCKER &bull; SKILL TREE</span>
+              <span class="landmark-sign-sub">LOCKER &bull; PRESTIGE TREE</span>
             </span>
           </button>
 
@@ -161,74 +162,114 @@
             </span>
           </button>
 
-          <div id="town-hint" class="town-hint">TAP A BUILDING &bull; WALK THE STREET</div>
+          <!-- Street Actor Hitboxes: Crazy Earl Curiosities Cameo & Ranger Paper-Doll Inspect -->
+          <button id="btn-street-earl" class="street-actor-btn street-earl-btn" type="button" aria-label="Crazy Earl Curiosities and Cursed Trades">
+            <span class="street-actor-tag street-earl-tag">CURIOS</span>
+          </button>
+
+          <button id="btn-street-ranger" class="street-actor-btn street-ranger-btn" type="button" aria-label="Inspect Ranger Character Sheet">
+            <span class="street-actor-tag">INSPECT</span>
+          </button>
+
+          <div id="town-hint" class="town-hint">TAP A BUILDING OR RANGER &bull; WALK THE STREET</div>
         </div>
 
-        <!-- ==================== BUILDING: WATCHTOWER TRAIL (TOPOGRAPHICAL CAMPAIGN MAP) ==================== -->
-        <div id="building-trail" class="hub-tab-pane solid-tab-pane building-pane trail-map-pane hidden" data-building="trail">
+        <!-- ==================== BUILDING: WATCHTOWER TRAIL (CAMPAIGN MAP vs ENDLESS DEEP HOLLOW) ==================== -->
+        <div id="building-trail" class="hub-tab-pane solid-tab-pane building-pane trail-map-pane hidden" data-building="trail" data-modal="trail">
           <div class="building-header">
             <button class="btn-back-town" type="button">&#8592; TOWN</button>
-            <h2 class="pane-title">CAMPAIGN MAP</h2>
+            <h2 id="trail-pane-title" class="pane-title">WATCHTOWER TRAIL</h2>
             <span id="map-cleared-chip" class="skills-pts-chip">0/5 SECURED</span>
           </div>
 
-          <div id="topo-map-scroll" class="topo-map-scroll">
-            <canvas id="campaign-map-canvas" class="campaign-map-canvas" width="540" height="920"></canvas>
+          <!-- v6.0 Prominent Top Mode Toggle -->
+          <div class="trail-mode-toggle" role="tablist" aria-label="Deployment Mode">
+            <button id="btn-trail-mode-campaign" class="trail-mode-btn is-active" type="button">
+              <span class="trail-mode-main">CAMPAIGN MAP</span>
+              <span class="trail-mode-sub">5 SECTORS + BOSSES</span>
+            </button>
+            <button id="btn-trail-mode-endless" class="trail-mode-btn" type="button">
+              <span id="dot-trail-endless" class="notif-dot sub-dot hidden"></span>
+              <span class="trail-mode-main">ENDLESS: THE DEEP HOLLOW</span>
+              <span class="trail-mode-sub">SCALING &amp; MILESTONES</span>
+            </button>
           </div>
 
-          <div class="topo-dossier-dock">
-            <div class="night-selector-card slate-card topo-dossier-card">
-              <div class="night-selector-row">
-                <button
-                  id="btn-night-prev"
-                  class="night-arrow-btn"
-                  type="button"
-                  aria-label="Previous Sector"
-                >
-                  &#9664;
-                </button>
-                <div class="night-selector-info">
-                  <div class="dossier-title-line">
-                    <span id="night-sel-title" class="night-sel-title">TOWER 01: PINE RIDGE</span>
-                    <span id="dossier-status-pill" class="mini-tag">ACTIVE</span>
-                  </div>
-                  <div id="night-sel-mod" class="night-sel-mod">
-                    PINE FOG &bull; VALLEY FIREFLIES
-                  </div>
-                  <div id="dossier-threat" class="dossier-threat-line">
-                    THREAT: STANDARD SWARM (STALKERS &amp; CRAWLERS)
-                  </div>
-                </div>
-                <button
-                  id="btn-night-next"
-                  class="night-arrow-btn"
-                  type="button"
-                  aria-label="Next Sector"
-                >
-                  &#9654;
-                </button>
-              </div>
-              <div id="night-loadout-summary" class="night-loadout-summary">
-                PUMP SHOTGUN &bull; STANDARD HALOGEN
-              </div>
-              <div id="night-mutator-row" class="night-mutator-row hidden">
-                <span id="night-mutator-badge" class="mutator-badge">DENSE FOG</span>
-                <span id="night-mutator-desc" class="mutator-desc">-15% Beam Range &bull; +30% Salvage</span>
-                <button
-                  id="btn-reroll-mutator"
-                  class="mutator-reroll-btn"
-                  type="button"
-                  title="Cycle Nightly Condition"
-                >
-                  &#8635;
-                </button>
-              </div>
-              <div id="trail-provisions-row" class="trail-provisions-row"></div>
+          <!-- Mode A: Campaign Map + Sector Boss Dossier -->
+          <div id="trail-campaign-view" class="trail-mode-view">
+            <div id="topo-map-scroll" class="topo-map-scroll">
+              <canvas id="campaign-map-canvas" class="campaign-map-canvas" width="540" height="920"></canvas>
             </div>
 
-            <button id="btn-start-shift" class="plate-btn plate-yellow" type="button">
-              <span class="plate-inner">DEPLOY TO TOWER</span>
-            </button>
+            <div class="topo-dossier-dock">
+              <div class="night-selector-card slate-card topo-dossier-card">
+                <div class="night-selector-row">
+                  <button
+                    id="btn-night-prev"
+                    class="night-arrow-btn"
+                    type="button"
+                    aria-label="Previous Sector"
+                  >
+                    &#9664;
+                  </button>
+                  <div class="night-selector-info">
+                    <div class="dossier-title-line">
+                      <span id="night-sel-title" class="night-sel-title">TOWER 01: PINE RIDGE</span>
+                      <span id="dossier-waves-pill" class="mini-tag tag-CURSED">5 WAVES + BOSS</span>
+                      <span id="dossier-status-pill" class="mini-tag">ACTIVE</span>
+                    </div>
+                    <div id="night-sel-mod" class="night-sel-mod">
+                      PINE FOG &bull; VALLEY FIREFLIES
+                    </div>
+                    <div id="dossier-threat" class="dossier-threat-line">
+                      BOSS: THE HOLLOW STAG
+                    </div>
+                  </div>
+                  <button
+                    id="btn-night-next"
+                    class="night-arrow-btn"
+                    type="button"
+                    aria-label="Next Sector"
+                  >
+                    &#9654;
+                  </button>
+                </div>
+
+                <div id="dossier-boss-box" class="dossier-boss-box"></div>
+                <div id="dossier-chest-box" class="dossier-chest-box"></div>
+
+                <div id="night-loadout-summary" class="night-loadout-summary">
+                  PUMP SHOTGUN &bull; STANDARD HALOGEN
+                </div>
+                <div id="night-mutator-row" class="night-mutator-row hidden">
+                  <span id="night-mutator-badge" class="mutator-badge">DENSE FOG</span>
+                  <span id="night-mutator-desc" class="mutator-desc">-15% Beam Range &bull; +30% Salvage</span>
+                  <button
+                    id="btn-reroll-mutator"
+                    class="mutator-reroll-btn"
+                    type="button"
+                    title="Cycle Nightly Condition"
+                  >
+                    &#8635;
+                  </button>
+                </div>
+                <div id="trail-provisions-row" class="trail-provisions-row"></div>
+              </div>
+
+              <button id="btn-start-shift" class="plate-btn plate-yellow" type="button">
+                <span class="plate-inner">DEPLOY TO TOWER</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode B: Dedicated Endless: The Deep Hollow View -->
+          <div id="trail-endless-view" class="trail-mode-view trail-endless-view hidden">
+            <div id="endless-scroll-content" class="hub-scroll-pane endless-scroll-pane"></div>
+            <div class="topo-dossier-dock">
+              <button id="btn-deploy-endless" class="plate-btn plate-yellow" type="button">
+                <span id="btn-deploy-endless-lbl" class="plate-inner">DEPLOY TO DEEP HOLLOW</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -237,22 +278,23 @@
           <div class="building-header">
             <button class="btn-back-town" type="button">&#8592; TOWN</button>
             <h2 class="pane-title">MILLER'S GUNSMITH</h2>
-            <span id="shop-adfree-badge" class="adfree-chip hidden">AD-FREE VIP</span>
+            <span id="shop-adfree-badge" class="adfree-chip hidden">GUILD VIP</span>
+            <button id="btn-miller-inspect" class="subtab-btn btn-header-inspect" type="button">INSPECT</button>
           </div>
 
-          <div id="miller-npc-banner" class="npc-banner">
+          <div id="miller-npc-banner" class="npc-banner" title="Tap to instant-finish or hear another line">
             <span id="miller-portrait" class="npc-portrait"></span>
             <div class="npc-copy">
               <div class="npc-name-row">
                 <span class="npc-name">OLD MAN MILLER</span>
-                <span class="npc-role">GUNSMITH &bull; EST. 1931</span>
+                <span class="npc-role">GUNSMITH &amp; FORGE &bull; EST. 1931</span>
               </div>
               <p id="miller-line" class="npc-line">"Wipe your boots, ranger."</p>
             </div>
           </div>
 
           <div class="building-subtabs">
-            <button class="subtab-btn is-active" type="button" data-building-sub="miller:loadout">5-SLOT GEAR</button>
+            <button class="subtab-btn is-active" type="button" data-building-sub="miller:loadout">7-SLOT &amp; FORGE</button>
             <button class="subtab-btn" type="button" data-building-sub="miller:armory">ARMORY</button>
             <button class="subtab-btn" type="button" data-building-sub="miller:shop">
               SUPPLY SHOP<span id="dot-sub-shop" class="notif-dot sub-dot hidden"></span>
@@ -276,8 +318,9 @@
             <div class="cabin-hero-copy">
               <span id="cabin-hero-callsign" class="npc-name">WARDEN-04</span>
               <span id="cabin-hero-outfit" class="npc-role">FORESTRY PARKA &bull; SMOKEY HAT</span>
-              <span class="npc-line">Your locker, visual skill tree &amp; badge showcase.</span>
+              <span class="npc-line">Locker, Prestige Skill Trees &amp; Transmog.</span>
             </div>
+            <button id="btn-cabin-inspect" class="action-chip-btn btn-cabin-inspect" type="button">INSPECT RANGER</button>
           </div>
 
           <div class="building-subtabs">
@@ -337,8 +380,9 @@
             </div>
           </div>
 
-          <div class="building-subtabs building-subtabs-4">
+          <div class="building-subtabs building-subtabs-5">
             <button class="subtab-btn is-active" type="button" data-building-sub="diner:provisions">PROVISIONS</button>
+            <button class="subtab-btn" type="button" data-building-sub="diner:curios">CURIOS</button>
             <button class="subtab-btn" type="button" data-building-sub="diner:dispatch">DISPATCH</button>
             <button class="subtab-btn" type="button" data-building-sub="diner:outpost">
               OUTPOST<span id="dot-sub-outpost" class="notif-dot sub-dot hidden"></span>
@@ -347,6 +391,7 @@
           </div>
 
           <div id="diner-subpane-provisions" class="hub-scroll-pane" data-sub-pane="diner:provisions"></div>
+          <div id="diner-subpane-curios" class="hub-scroll-pane hidden" data-sub-pane="diner:curios"></div>
           <div id="diner-subpane-dispatch" class="hub-scroll-pane hidden" data-sub-pane="diner:dispatch"></div>
           <div id="outpost-subpane-guild" class="hub-scroll-pane hidden" data-sub-pane="diner:outpost"></div>
           <div id="outpost-subpane-ranks" class="hub-scroll-pane hidden" data-sub-pane="diner:ranks"></div>
@@ -359,9 +404,15 @@
             <h2 class="pane-title">SHERIFF'S BOARD</h2>
           </div>
 
-          <div class="sheriff-notice">
-            <span class="sheriff-star">&#9733;</span>
-            <span>HOLLOW CREEK SHERIFF DEPT. &mdash; POSTED BOUNTIES, CURFEW NOTICES &amp; CRYPTID SIGHTINGS</span>
+          <div id="vance-npc-banner" class="npc-banner" title="Tap to instant-finish or hear Deputy Vance's next dispatch">
+            <span id="vance-portrait" class="npc-portrait"></span>
+            <div class="npc-copy">
+              <div class="npc-name-row">
+                <span class="npc-name">DEPUTY VANCE</span>
+                <span class="npc-role">CH-04 SHERIFF DISPATCH</span>
+              </div>
+              <p id="vance-line" class="npc-line">"*squelch* Check the bounty board, Warden."</p>
+            </div>
           </div>
 
           <div class="building-subtabs">
@@ -395,9 +446,14 @@
 
             <div class="hud-right-titles">
               <span class="hud-brand">MIDNIGHT PINES</span>
-              <span class="hud-wave-readout" id="hud-wave">TOWER 01</span>
-              <span class="hud-player-title" id="hud-player-title">WARDEN-04 &bull; ROOKIE LOOKOUT</span>
-              <span class="hud-mutator-pill hidden" id="hud-mutator-pill">DENSE FOG</span>
+              <span class="hud-wave-readout" id="hud-wave">SECTOR 01 &bull; WAVE 1/5</span>
+              <button id="hud-ranger-chip" class="hud-ranger-chip hud-interactive" type="button" title="Tap to Pause &amp; Inspect Ranger">
+                <span id="hud-player-title" class="hud-player-title">WARDEN-04 &bull; GS 280</span>
+              </button>
+              <div class="hud-pills-inline">
+                <span class="hud-mutator-pill hidden" id="hud-mutator-pill">DENSE FOG</span>
+                <span class="hud-cursed-pill hidden" id="hud-cursed-pill">&#9760; BLOOD BARGAIN</span>
+              </div>
               <span class="hud-provisions hidden" id="hud-provisions"></span>
             </div>
           </div>
@@ -405,11 +461,11 @@
           <!-- v5.0 Active Player Buff & Debuff HUD Strip -->
           <div id="hud-status-strip" class="hud-status-strip"></div>
 
-          <!-- Night 5 / Boss Health Bar -->
+          <!-- Sector Boss / Wave 5 Health Bar -->
           <div id="boss-bar-container" class="boss-bar-container hidden">
             <div class="boss-bar-track">
               <div id="boss-bar-fill" class="boss-bar-fill"></div>
-              <span class="boss-bar-label">THE STAG-WALKER</span>
+              <span id="boss-bar-label" class="boss-bar-label">THE HOLLOW STAG</span>
             </div>
           </div>
         </div>
@@ -464,7 +520,7 @@
       <section id="screen-pause" class="overlay-screen dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
           <h2 class="modal-title-sage">SHIFT PAUSED</h2>
-          <p id="pause-subtitle" class="modal-subtitle-gold">TOWER 01</p>
+          <p id="pause-subtitle" class="modal-subtitle-gold">SECTOR 01 &bull; WAVE 1/5</p>
         </header>
 
         <div class="modal-card-box slate-card">
@@ -484,6 +540,9 @@
           <button id="btn-resume-shift" class="plate-btn plate-yellow" type="button">
             <span class="plate-inner">RESUME SHIFT</span>
           </button>
+          <button id="btn-pause-inspect" class="plate-btn plate-slate" type="button">
+            <span class="plate-inner">INSPECT RANGER</span>
+          </button>
           <button id="btn-abandon-shift" class="plate-btn plate-crimson" type="button">
             <span class="plate-inner">ABANDON SHIFT</span>
           </button>
@@ -494,13 +553,13 @@
       <section id="modal-settings" class="overlay-screen dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
           <h2 class="modal-title-sage">STATION SETTINGS</h2>
-          <p class="modal-subtitle-gold">LOOKOUT CONFIG v5.0</p>
+          <p class="modal-subtitle-gold">LOOKOUT CONFIG v6.0</p>
         </header>
 
         <div class="modal-card-box slate-card">
           <div class="settings-rows">
             <button id="btn-set-audio" class="toggle-row-btn" type="button">
-              <span>SFX &amp; NIGHT WIND</span>
+              <span>SFX &amp; SOUNDTRACK</span>
               <span id="set-audio-state" class="toggle-pill is-on">ON</span>
             </button>
             <button id="btn-set-haptics" class="toggle-row-btn" type="button">
@@ -529,27 +588,30 @@
         </div>
       </section>
 
-      <!-- ==================== BETWEEN-NIGHT UPGRADE DRAFT ==================== -->
+      <!-- ==================== BETWEEN-WAVE UPGRADE DRAFT ==================== -->
       <section id="screen-draft" class="overlay-screen dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
-          <h2 id="draft-wave-title" class="modal-title-sage">NIGHT 1 CLEARED</h2>
+          <h2 id="draft-wave-title" class="modal-title-sage">WAVE 1 CLEARED</h2>
           <p class="modal-subtitle-gold">CHOOSE FIELD UPGRADE</p>
         </header>
 
         <div id="draft-cards-list" class="cards-stack draft-stack"></div>
       </section>
 
-      <!-- ==================== GAME OVER / DAWN REACHED ==================== -->
+      <!-- ==================== GAME OVER / SECTOR SECURED ==================== -->
       <section id="screen-gameover" class="overlay-screen dim-backdrop-soft hidden" aria-modal="true">
         <header class="modal-header">
           <h2 id="end-title" class="modal-title-crimson">TOWER FALLEN</h2>
         </header>
 
+        <div id="end-first-clear-box" class="end-bonus-box slate-card rarity-RARE hidden"></div>
+        <div id="end-milestones-box" class="end-bonus-box slate-card hidden"></div>
+
         <div class="summary-panel">
           <div class="summary-inner">
             <div class="summary-caption">SHIFT REPORT</div>
             <div class="summary-row">
-              <span id="summary-wave-key" class="summary-key">NIGHT REACHED:</span>
+              <span id="summary-wave-key" class="summary-key">SECTOR WAVE:</span>
               <span id="summary-wave" class="summary-val">1</span>
             </div>
             <div class="summary-row">
@@ -577,6 +639,22 @@
         </div>
       </section>
 
+      <!-- ==================== v6.0 INSPECT RANGER PAPER-DOLL MODAL ==================== -->
+      <section id="modal-inspect" class="overlay-screen dim-backdrop hidden" aria-modal="true">
+        <div class="modal-sheet inspect-sheet slate-card">
+          <div class="modal-sheet-header">
+            <h2 class="pane-title">INSPECT RANGER</h2>
+            <button id="btn-close-inspect" class="subtab-btn" type="button">CLOSE</button>
+          </div>
+          <div id="inspect-power-banner" class="inspect-power-banner"></div>
+          <div class="inspect-subtabs">
+            <button id="btn-inspect-tab-gear" class="subtab-btn is-active" type="button">GEAR &amp; STATS</button>
+            <button id="btn-inspect-tab-wardrobe" class="subtab-btn" type="button">WARDROBE / TRANSMOG</button>
+          </div>
+          <div id="inspect-modal-body" class="modal-scroll-body inspect-scroll-body"></div>
+        </div>
+      </section>
+
       <!-- ==================== RANGER PROFILE CUSTOMIZER MODAL ==================== -->
       <section id="screen-profile" class="overlay-screen dim-backdrop hidden" aria-modal="true">
         <div class="modal-sheet slate-card">
@@ -594,7 +672,7 @@
           <div class="modal-sheet-header">
             <div>
               <h2 class="pane-title">S1: WHITEOUT WATCH</h2>
-              <div id="watchpass-xp-sub" class="modal-subtitle">0 XP &bull; TIER 0 / 10</div>
+              <div id="watchpass-xp-sub" class="modal-subtitle">0 XP &bull; TIER 0 / 20</div>
             </div>
             <button id="btn-close-watchpass" class="subtab-btn" type="button">CLOSE</button>
           </div>
