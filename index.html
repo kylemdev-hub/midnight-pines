@@ -26,8 +26,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-B150qamv.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D0NDhJUc.css">
+    <script type="module" crossorigin src="./assets/index-684QN3KM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-XoZqJzJW.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -520,6 +520,25 @@
           <span id="crank-count" class="crank-count">3 LEFT</span>
         </button>
 
+        <!-- Active Ability: HALOGEN OVERFOCUS (Bottom-Left Symmetric Plate) -->
+        <div id="focus-dock" class="focus-dock">
+          <div id="ftue-focus-callout" class="ftue-focus-callout hidden">
+            HOLD FOCUS TO PIERCE!
+          </div>
+          <button
+            id="btn-overfocus"
+            class="focus-btn hud-interactive"
+            type="button"
+            aria-label="Halogen Overfocus Beam"
+          >
+            <span class="focus-iris-bg" aria-hidden="true"></span>
+            <span id="focus-heat-fill" class="focus-heat-fill" aria-hidden="true"></span>
+            <span class="focus-redline-tick" aria-hidden="true"></span>
+            <span id="focus-label" class="focus-label">FOCUS</span>
+            <span id="focus-sub" class="focus-sub">HOLD CHOKED</span>
+          </button>
+        </div>
+
         <!-- Active Ability: FLARE -->
         <div class="flare-dock">
           <div id="ftue-flare-callout" class="ftue-flare-callout hidden">
@@ -556,6 +575,10 @@
               <span>HAPTIC PULSES</span>
               <span id="pause-haptics-state" class="toggle-pill is-on">ON</span>
             </button>
+            <button id="btn-pause-focus-mode" class="toggle-row-btn" type="button">
+              <span>FOCUS CONTROLS</span>
+              <span id="pause-focus-mode-state" class="toggle-pill is-on">HYBRID</span>
+            </button>
           </div>
         </div>
 
@@ -576,7 +599,7 @@
       <section id="modal-settings" class="overlay-screen modal-tier-high dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
           <h2 class="modal-title-sage">STATION SETTINGS</h2>
-          <p class="modal-subtitle-gold">LOOKOUT CONFIG v6.3</p>
+          <p class="modal-subtitle-gold">LOOKOUT CONFIG v6.4</p>
         </header>
 
         <div class="modal-card-box slate-card">
@@ -588,6 +611,10 @@
             <button id="btn-set-haptics" class="toggle-row-btn" type="button">
               <span>HAPTIC VIBRATION</span>
               <span id="set-haptics-state" class="toggle-pill is-on">ON</span>
+            </button>
+            <button id="btn-set-focus-mode" class="toggle-row-btn" type="button">
+              <span>OVERFOCUS CONTROLS</span>
+              <span id="set-focus-mode-state" class="toggle-pill is-on">HYBRID</span>
             </button>
             <button id="btn-restore-purchases" class="toggle-row-btn" type="button">
               <span>RESTORE PURCHASES</span>
