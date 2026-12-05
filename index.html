@@ -26,8 +26,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-684QN3KM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-XoZqJzJW.css">
+    <script type="module" crossorigin src="./assets/index-BwQwUgt1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BTLLypq6.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -256,6 +256,7 @@
                 <div id="dossier-boss-box" class="dossier-boss-box"></div>
                 <div id="dossier-chest-box" class="dossier-chest-box"></div>
 
+                <div id="trail-rig-bar" class="trail-rig-bar-mount"></div>
                 <div id="night-loadout-summary" class="night-loadout-summary">
                   PUMP SHOTGUN &bull; STANDARD HALOGEN
                 </div>
@@ -289,6 +290,7 @@
           <div id="trail-endless-view" class="trail-mode-view trail-endless-view hidden">
             <div id="endless-scroll-content" class="hub-scroll-pane endless-scroll-pane"></div>
             <div class="topo-dossier-dock">
+              <div id="endless-rig-bar" class="trail-rig-bar-mount"></div>
               <button id="btn-deploy-endless" class="plate-btn plate-yellow" type="button">
                 <span id="btn-deploy-endless-lbl" class="plate-inner">DEPLOY TO DEEP HOLLOW</span>
               </button>
@@ -316,15 +318,19 @@
             </div>
           </div>
 
-          <div class="building-subtabs">
-            <button class="subtab-btn is-active" type="button" data-building-sub="miller:loadout">7-SLOT &amp; FORGE</button>
+          <div class="building-subtabs building-subtabs-4">
+            <button class="subtab-btn is-active" type="button" data-building-sub="miller:loadout">7-SLOT</button>
+            <button class="subtab-btn" type="button" data-building-sub="miller:anvil">
+              ANVIL<span id="dot-sub-anvil" class="notif-dot sub-dot hidden"></span>
+            </button>
             <button class="subtab-btn" type="button" data-building-sub="miller:armory">ARMORY</button>
             <button class="subtab-btn" type="button" data-building-sub="miller:shop">
-              SUPPLY SHOP<span id="dot-sub-shop" class="notif-dot sub-dot hidden"></span>
+              SHOP<span id="dot-sub-shop" class="notif-dot sub-dot hidden"></span>
             </button>
           </div>
 
           <div id="gear-subpane-loadout" class="hub-scroll-pane" data-sub-pane="miller:loadout"></div>
+          <div id="gear-subpane-anvil" class="hub-scroll-pane hidden" data-sub-pane="miller:anvil"></div>
           <div id="gear-subpane-armory" class="hub-scroll-pane hidden" data-sub-pane="miller:armory"></div>
           <div id="shop-scroll-content" class="hub-scroll-pane hidden" data-sub-pane="miller:shop"></div>
         </div>
