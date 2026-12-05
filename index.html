@@ -26,8 +26,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BwQwUgt1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BTLLypq6.css">
+    <script type="module" crossorigin src="./assets/index-enw9qiLH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CImvD3Cr.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -588,6 +588,8 @@
           </div>
         </div>
 
+        <div id="pause-active-deck" class="draft-active-deck hidden"></div>
+
         <div class="end-actions">
           <button id="btn-resume-shift" class="plate-btn plate-yellow" type="button">
             <span class="plate-inner">RESUME SHIFT</span>
@@ -605,7 +607,7 @@
       <section id="modal-settings" class="overlay-screen modal-tier-high dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
           <h2 class="modal-title-sage">STATION SETTINGS</h2>
-          <p class="modal-subtitle-gold">LOOKOUT CONFIG v6.4</p>
+          <p class="modal-subtitle-gold">LOOKOUT CONFIG v6.6</p>
         </header>
 
         <div class="modal-card-box slate-card">
@@ -654,12 +656,14 @@
 
       <!-- ==================== BETWEEN-WAVE UPGRADE DRAFT ==================== -->
       <section id="screen-draft" class="overlay-screen dim-backdrop hidden" aria-modal="true">
-        <header class="modal-header">
+        <header class="modal-header draft-modal-header">
           <h2 id="draft-wave-title" class="modal-title-sage">WAVE 1 CLEARED</h2>
-          <p class="modal-subtitle-gold">CHOOSE FIELD UPGRADE</p>
+          <p id="draft-subtitle" class="modal-subtitle-gold">CHOOSE FIELD UPGRADE</p>
         </header>
 
+        <div id="draft-active-deck" class="draft-active-deck hidden"></div>
         <div id="draft-cards-list" class="cards-stack draft-stack"></div>
+        <div id="draft-controls-bar" class="draft-controls-bar"></div>
       </section>
 
       <!-- ==================== GAME OVER / SECTOR SECURED ==================== -->
