@@ -26,8 +26,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-D9USzaEP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BGDigJIn.css">
+    <script type="module" crossorigin src="./assets/index-BOsbxmBF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CNjq0io6.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -200,16 +200,21 @@
             <span id="map-cleared-chip" class="skills-pts-chip">0/6 SECURED</span>
           </div>
 
-          <!-- v6.0 Prominent Top Mode Toggle -->
-          <div class="trail-mode-toggle" role="tablist" aria-label="Deployment Mode">
+          <!-- v6.0 / v7.0 Prominent 3-Mode Top Toggle -->
+          <div class="trail-mode-toggle trail-mode-toggle-3" role="tablist" aria-label="Deployment Mode">
             <button id="btn-trail-mode-campaign" class="trail-mode-btn is-active" type="button">
-              <span class="trail-mode-main">CAMPAIGN MAP</span>
-              <span class="trail-mode-sub">6 SECTORS + BOSSES</span>
+              <span class="trail-mode-main">CAMPAIGN</span>
+              <span class="trail-mode-sub">6 SECTORS</span>
             </button>
             <button id="btn-trail-mode-endless" class="trail-mode-btn" type="button">
               <span id="dot-trail-endless" class="notif-dot sub-dot hidden"></span>
-              <span class="trail-mode-main">ENDLESS: THE DEEP HOLLOW</span>
-              <span class="trail-mode-sub">SCALING &amp; MILESTONES</span>
+              <span class="trail-mode-main">DEEP HOLLOW</span>
+              <span class="trail-mode-sub">ENDLESS</span>
+            </button>
+            <button id="btn-trail-mode-crucible" class="trail-mode-btn" type="button">
+              <span id="dot-trail-crucible" class="notif-dot sub-dot hidden"></span>
+              <span class="trail-mode-main">CRUCIBLE</span>
+              <span class="trail-mode-sub">6-BOSS RUSH</span>
             </button>
           </div>
 
@@ -294,6 +299,17 @@
               <div id="endless-rig-bar" class="trail-rig-bar-mount"></div>
               <button id="btn-deploy-endless" class="plate-btn plate-yellow" type="button">
                 <span id="btn-deploy-endless-lbl" class="plate-inner">DEPLOY TO DEEP HOLLOW</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode C (v7.0): Dedicated Elder Crucible (6-Boss Rush Gauntlet) View -->
+          <div id="trail-crucible-view" class="trail-mode-view trail-endless-view hidden">
+            <div id="crucible-scroll-content" class="hub-scroll-pane endless-scroll-pane"></div>
+            <div class="topo-dossier-dock">
+              <div id="crucible-rig-bar" class="trail-rig-bar-mount"></div>
+              <button id="btn-deploy-crucible" class="plate-btn plate-yellow" type="button">
+                <span id="btn-deploy-crucible-lbl" class="plate-inner">ENTER ELDER CRUCIBLE &bull; 8 FUEL</span>
               </button>
             </div>
           </div>
