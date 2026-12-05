@@ -26,8 +26,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-enw9qiLH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CImvD3Cr.css">
+    <script type="module" crossorigin src="./assets/index-JTwgMxeh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DxgoHHtv.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -164,19 +164,19 @@
             </span>
           </button>
 
-          <button id="landmark-cabin" class="landmark landmark-cabin" type="button" data-landmark="cabin" aria-label="Ranger Cabin and Locker">
+          <button id="landmark-cabin" class="landmark landmark-cabin" type="button" data-landmark="cabin" aria-label="Ranger Cabin, Locker, and Kennel">
             <span class="landmark-sign">
               <span id="dot-landmark-cabin" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">RANGER CABIN</span>
-              <span class="landmark-sign-sub">LOCKER &bull; PRESTIGE TREE</span>
+              <span class="landmark-sign-sub">LOCKER &bull; KENNEL &bull; SKILLS</span>
             </span>
           </button>
 
-          <button id="landmark-sheriff" class="landmark landmark-sheriff" type="button" data-landmark="sheriff" aria-label="Sheriff's Bulletin Board">
+          <button id="landmark-sheriff" class="landmark landmark-sheriff" type="button" data-landmark="sheriff" aria-label="Sheriff's Bulletin Board, Blood Trial, and Bestiary">
             <span class="landmark-sign">
               <span id="dot-landmark-sheriff" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">SHERIFF'S BOARD</span>
-              <span class="landmark-sign-sub">BOUNTIES &bull; FIELD GUIDE</span>
+              <span class="landmark-sign-sub">BOUNTIES &bull; TRIAL &bull; GUIDE</span>
             </span>
           </button>
 
@@ -197,14 +197,14 @@
           <div class="building-header">
             <button class="btn-back-town" type="button">&#8592; TOWN</button>
             <h2 id="trail-pane-title" class="pane-title">WATCHTOWER TRAIL</h2>
-            <span id="map-cleared-chip" class="skills-pts-chip">0/5 SECURED</span>
+            <span id="map-cleared-chip" class="skills-pts-chip">0/6 SECURED</span>
           </div>
 
           <!-- v6.0 Prominent Top Mode Toggle -->
           <div class="trail-mode-toggle" role="tablist" aria-label="Deployment Mode">
             <button id="btn-trail-mode-campaign" class="trail-mode-btn is-active" type="button">
               <span class="trail-mode-main">CAMPAIGN MAP</span>
-              <span class="trail-mode-sub">5 SECTORS + BOSSES</span>
+              <span class="trail-mode-sub">6 SECTORS + BOSSES</span>
             </button>
             <button id="btn-trail-mode-endless" class="trail-mode-btn" type="button">
               <span id="dot-trail-endless" class="notif-dot sub-dot hidden"></span>
@@ -253,6 +253,7 @@
                   </button>
                 </div>
 
+                <div id="trail-torment-bar" class="trail-torment-bar hidden"></div>
                 <div id="dossier-boss-box" class="dossier-boss-box"></div>
                 <div id="dossier-chest-box" class="dossier-chest-box"></div>
 
@@ -347,15 +348,18 @@
             <div class="cabin-hero-copy">
               <span id="cabin-hero-callsign" class="npc-name">WARDEN-04</span>
               <span id="cabin-hero-outfit" class="npc-role">FORESTRY PARKA &bull; SMOKEY HAT</span>
-              <span class="npc-line">Locker, Prestige Skill Trees &amp; Transmog.</span>
+              <span class="npc-line">Locker, Woodland Kennel, Skill Trees &amp; Transmog.</span>
             </div>
             <button id="btn-cabin-inspect" class="action-chip-btn btn-cabin-inspect" type="button">INSPECT RANGER</button>
           </div>
 
-          <div class="building-subtabs">
+          <div class="building-subtabs building-subtabs-4">
             <button class="subtab-btn is-active" type="button" data-building-sub="cabin:looks">LOCKER</button>
+            <button class="subtab-btn" type="button" data-building-sub="cabin:kennel">
+              KENNEL<span id="dot-sub-kennel" class="notif-dot sub-dot hidden"></span>
+            </button>
             <button class="subtab-btn" type="button" data-building-sub="cabin:skills">
-              SKILL TREE<span id="dot-sub-skills" class="notif-dot sub-dot hidden"></span>
+              SKILLS<span id="dot-sub-skills" class="notif-dot sub-dot hidden"></span>
             </button>
             <button class="subtab-btn" type="button" data-building-sub="cabin:dossier">DOSSIER</button>
           </div>
@@ -364,6 +368,8 @@
             <div id="cabin-wardrobe" class="stack-block"></div>
             <div id="gear-subpane-cosmetics" class="stack-block"></div>
           </div>
+
+          <div id="cabin-subpane-kennel" class="hub-scroll-pane hidden" data-sub-pane="cabin:kennel"></div>
 
           <div id="cabin-subpane-skills" class="cabin-skills-pane hidden" data-sub-pane="cabin:skills">
             <div class="skills-header-right skills-header-row">
@@ -448,10 +454,16 @@
             <button class="subtab-btn is-active" type="button" data-building-sub="sheriff:bounties">
               BOUNTIES<span id="dot-sub-bounties" class="notif-dot sub-dot hidden"></span>
             </button>
-            <button class="subtab-btn" type="button" data-building-sub="sheriff:guide">FIELD GUIDE</button>
+            <button class="subtab-btn" type="button" data-building-sub="sheriff:trial">
+              BLOOD MOON<span id="dot-sub-trial" class="notif-dot sub-dot hidden"></span>
+            </button>
+            <button class="subtab-btn" type="button" data-building-sub="sheriff:guide">
+              FIELD GUIDE<span id="dot-sub-guide" class="notif-dot sub-dot hidden"></span>
+            </button>
           </div>
 
           <div id="bounties-subpane-missions" class="hub-scroll-pane" data-sub-pane="sheriff:bounties"></div>
+          <div id="bounties-subpane-trial" class="hub-scroll-pane hidden" data-sub-pane="sheriff:trial"></div>
           <div id="bounties-subpane-guide" class="hub-scroll-pane hidden" data-sub-pane="sheriff:guide"></div>
         </div>
       </section>
@@ -607,7 +619,7 @@
       <section id="modal-settings" class="overlay-screen modal-tier-high dim-backdrop hidden" aria-modal="true">
         <header class="modal-header">
           <h2 class="modal-title-sage">STATION SETTINGS</h2>
-          <p class="modal-subtitle-gold">LOOKOUT CONFIG v6.6</p>
+          <p class="modal-subtitle-gold">LOOKOUT CONFIG v6.8</p>
         </header>
 
         <div class="modal-card-box slate-card">
@@ -673,8 +685,10 @@
         </header>
 
         <div id="end-first-clear-box" class="end-bonus-box slate-card rarity-RARE hidden"></div>
+        <div id="end-trial-medal-box" class="end-bonus-box slate-card hidden"></div>
         <div id="end-boss-loot-box" class="end-bonus-box slate-card rarity-EPIC hidden"></div>
         <div id="end-milestones-box" class="end-bonus-box slate-card hidden"></div>
+        <div id="end-telemetry-box" class="end-bonus-box slate-card hidden"></div>
 
         <div class="summary-panel">
           <div class="summary-inner">
