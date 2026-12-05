@@ -26,8 +26,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-JTwgMxeh.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DxgoHHtv.css">
+    <script type="module" crossorigin src="./assets/index-D9USzaEP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BGDigJIn.css">
   </head>
   <body>
     <!-- Procedural SVG filter for weathered woodblock / screenprint ink distress -->
@@ -172,11 +172,11 @@
             </span>
           </button>
 
-          <button id="landmark-sheriff" class="landmark landmark-sheriff" type="button" data-landmark="sheriff" aria-label="Sheriff's Bulletin Board, Blood Trial, and Bestiary">
+          <button id="landmark-sheriff" class="landmark landmark-sheriff" type="button" data-landmark="sheriff" aria-label="Sheriff's Bulletin Board, CH-04 Radio Call-Ins, Blood Trial, and Bestiary">
             <span class="landmark-sign">
               <span id="dot-landmark-sheriff" class="notif-dot landmark-dot hidden"></span>
               <span class="landmark-sign-title">SHERIFF'S BOARD</span>
-              <span class="landmark-sign-sub">BOUNTIES &bull; TRIAL &bull; GUIDE</span>
+              <span class="landmark-sign-sub">BOUNTIES &bull; CALL-INS</span>
             </span>
           </button>
 
@@ -450,19 +450,23 @@
             </div>
           </div>
 
-          <div class="building-subtabs">
+          <div class="building-subtabs building-subtabs-4">
             <button class="subtab-btn is-active" type="button" data-building-sub="sheriff:bounties">
               BOUNTIES<span id="dot-sub-bounties" class="notif-dot sub-dot hidden"></span>
             </button>
+            <button class="subtab-btn" type="button" data-building-sub="sheriff:callins">
+              CALL-INS<span id="dot-sub-callins" class="notif-dot sub-dot hidden"></span>
+            </button>
             <button class="subtab-btn" type="button" data-building-sub="sheriff:trial">
-              BLOOD MOON<span id="dot-sub-trial" class="notif-dot sub-dot hidden"></span>
+              TRIAL<span id="dot-sub-trial" class="notif-dot sub-dot hidden"></span>
             </button>
             <button class="subtab-btn" type="button" data-building-sub="sheriff:guide">
-              FIELD GUIDE<span id="dot-sub-guide" class="notif-dot sub-dot hidden"></span>
+              GUIDE<span id="dot-sub-guide" class="notif-dot sub-dot hidden"></span>
             </button>
           </div>
 
           <div id="bounties-subpane-missions" class="hub-scroll-pane" data-sub-pane="sheriff:bounties"></div>
+          <div id="bounties-subpane-callins" class="hub-scroll-pane hidden" data-sub-pane="sheriff:callins"></div>
           <div id="bounties-subpane-trial" class="hub-scroll-pane hidden" data-sub-pane="sheriff:trial"></div>
           <div id="bounties-subpane-guide" class="hub-scroll-pane hidden" data-sub-pane="sheriff:guide"></div>
         </div>
@@ -554,6 +558,21 @@
             <span class="focus-redline-tick" aria-hidden="true"></span>
             <span id="focus-label" class="focus-label">FOCUS</span>
             <span id="focus-sub" class="focus-sub">HOLD CHOKED</span>
+          </button>
+        </div>
+
+        <!-- Active Ability: CH-04 RADIO CALL-IN ULTIMATE (Bottom-Center Plate) -->
+        <div id="callin-dock" class="callin-dock">
+          <button
+            id="btn-callin"
+            class="callin-btn hud-interactive"
+            type="button"
+            aria-label="Trigger CH-04 Radio Call-In Ultimate"
+          >
+            <span id="callin-charge-fill" class="callin-charge-fill" aria-hidden="true"></span>
+            <span id="callin-kicker" class="callin-kicker">CH-04</span>
+            <span id="callin-label" class="callin-label">NAPALM RUN</span>
+            <span id="callin-sub" class="callin-sub">25%</span>
           </button>
         </div>
 
